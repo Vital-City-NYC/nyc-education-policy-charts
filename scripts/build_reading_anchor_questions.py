@@ -9,7 +9,7 @@ PASSAGES = ["Passage 1", "Passage 2", "Passage 3", "Passage 4", "Passage 1"]
 ENERGY = [1, .74, .48, .2, 1]           # battery fill, read off the original drawing
 ANCHORS = {2023: [2], 2025: [0, 1, 4]}  # columns holding the anchor questions
 ALT = ("Diagram of a two-day exam with four passages on Day 1 and one on Day 2. A battery over each passage shows "
-       "student energy falling from full at Passage 1 to nearly empty at Passage 4, then full again on Day 2. In 2023 the "
+       "students’ energy or focus (illustrative only) falling from full at Passage 1 to nearly empty at Passage 4, then full again on Day 2. In 2023 the "
        "anchor questions were in Day 1, Passage 3. In 2025 the same questions were in Day 1, Passages 1 and 2, and Day 2, Passage 1.")
 
 BOLD = ' font-weight="700"'
@@ -40,7 +40,9 @@ def svg(cls, W, H, x0, cw, gap, split, y, fs, bat, narrow):
         else:
             o.append(text(m, y["pas"], PASSAGES[i], fs["sm"], MUTED))
         o.append(battery(m, y["bat"], ENERGY[i], *bat))
-    o.append(text(0, y["elab"], "Energy", fs["sm"], MUTED, "start"))
+    label = ["Students’ energy/focus level", "(illustrative only)"]
+    for k, line in enumerate(label if narrow else [" ".join(label)]):
+        o.append(text(0, y["elab"]+14*k, line, fs["sm"], MUTED, "start"))
     for yr, top in ((2023, y["r1"]), (2025, y["r2"])):
         o.append(text(0, top-7 if narrow else top+y["h"]/2+5, yr, fs["head"], anchor="start", bold=True))
         for i, x in enumerate(xs):
@@ -56,9 +58,9 @@ def svg(cls, W, H, x0, cw, gap, split, y, fs, bat, narrow):
             f'markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="{BLUE}" stroke-width="1.8"/></marker></defs>\n'
             + "\n".join(o) + "\n</svg>")
 
-wide = svg("vc-aq-wide", 642, 318, 62, 105, 8, 30, dict(day=12, br=22, pas=49, bat=70, elab=74, r1=98, r2=270, h=48),
+wide = svg("vc-aq-wide", 642, 344, 62, 105, 8, 30, dict(day=12, br=22, pas=49, bat=96, elab=76, r1=124, r2=296, h=48),
            dict(head=14, sm=12.6, box=14), (36, 19), False)
-narrow = svg("vc-aq-narrow", 301, 378, 0, 54.6, 4, 16, dict(day=12, br=21, pas=47, bat=98, elab=82, r1=142, r2=328, h=50),
+narrow = svg("vc-aq-narrow", 301, 394, 0, 54.6, 4, 16, dict(day=12, br=21, pas=47, bat=114, elab=83, r1=158, r2=344, h=50),
              dict(head=14, sm=12, box=12), (30, 17), True)
 html = f'''<!DOCTYPE html>
 <html lang="en">
