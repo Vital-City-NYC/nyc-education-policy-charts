@@ -48,6 +48,10 @@ Pearson r and the OLS slope/intercept are computed in Python at build time over 
 ### Coloring
 All points and the trend line are rendered in Vital City Charcoal (`#707175`) per the editor's choice of a neutral framing — no focal state highlighted. (The Vital City convention to put the focal subject in Magenta is intentionally not applied here.)
 
+## Chart 3 — New York State reading scores, grades 3–5, 2023–2026
+
+Percent of students scoring proficient on the state English Language Arts tests in grades 3, 4 and 5, 2023–2026, as supplied to Vital City by the New York State Education Department. 2026 figures are preliminary. The numbers are shown as received, in `data/state-reading-scores.json`; nothing is calculated. The y axis starts at zero.
+
 ## Limitations
 - The bargaining figures are transcribed from a printed reproduction; consult Saltzman (1981) directly for primary values.
 - Grade-4 NAEP reading is one outcome of many; per-pupil current spending is one input of many. The near-zero correlation says only that, *bivariately*, state-mean spending and state-mean reading scores have essentially no linear relationship in the cross-section. It is not a causal claim about whether spending matters for any individual student or district.

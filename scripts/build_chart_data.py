@@ -3,7 +3,7 @@
 
 chart-data.json gives the "See the data" and "Download the data" buttons under these
 charts on vitalcitynyc.org (vc-chart-tools) the numbers behind each one. Each entry's
-key is the page it belongs to (bargaining-heatmap.html, naep-spending-scatter.html).
+key is the page it belongs to (bargaining-heatmap.html, naep-spending-scatter.html, state-reading-scores.html).
 Rerun after any change to data/.
 """
 import json
@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 B = json.loads((ROOT / "data" / "bargaining.json").read_text())
 N = json.loads((ROOT / "data" / "naep-spending.json").read_text())
+S = json.loads((ROOT / "data" / "state-reading-scores.json").read_text())
 assert len(N["rows"]) == 51, len(N["rows"])   # 50 states + D.C.
 
 out = {"charts": [
@@ -37,6 +38,14 @@ out = {"charts": [
                   "url": "https://www.nationsreportcard.gov/"},
                  {"name": "U.S. Census Bureau, Annual Survey of School System Finances, FY2023, Table 8",
                   "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2023/secondary-education-finance/"}]},
+    {"key": "state-reading-scores",
+     "title": S["title"],
+     "subtitle": S["subtitle"],
+     "decimals": 1,
+     "tables": [{"name": "Percent proficient",
+                 "rows": [["Grade"] + [str(y) for y in S["years"]]]
+                         + [[r["grade"]] + r["values"] for r in S["rows"]]}],
+     "sources": [{"name": S["source"], "url": ""}]},
 ]}
 (ROOT / "chart-data.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
 print("wrote chart-data.json")

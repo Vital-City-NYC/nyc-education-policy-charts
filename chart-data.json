@@ -537,6 +537,53 @@
      "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2023/secondary-education-finance/"
     }
    ]
+  },
+  {
+   "key": "state-reading-scores",
+   "title": "How New York’s reading scores rose sharply, then fell right back down",
+   "subtitle": "Percent of students proficient in English Language Arts, New York State. 2026 figures are preliminary.",
+   "decimals": 1,
+   "tables": [
+    {
+     "name": "Percent proficient",
+     "rows": [
+      [
+       "Grade",
+       "2023",
+       "2024",
+       "2025",
+       "2026"
+      ],
+      [
+       "Grade 3",
+       44.9,
+       42.6,
+       54.1,
+       42.4
+      ],
+      [
+       "Grade 4",
+       48.8,
+       47.0,
+       54.1,
+       47.6
+      ],
+      [
+       "Grade 5",
+       45.1,
+       43.7,
+       56.6,
+       43.2
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "New York State Education Department",
+     "url": ""
+    }
+   ]
   }
  ]
 }

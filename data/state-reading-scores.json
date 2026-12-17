@@ -1,0 +1,11 @@
+{
+ "title": "How New York’s reading scores rose sharply, then fell right back down",
+ "subtitle": "Percent of students proficient in English Language Arts, New York State. 2026 figures are preliminary.",
+ "source": "New York State Education Department",
+ "years": [2023, 2024, 2025, 2026],
+ "rows": [
+  {"grade": "Grade 3", "values": [44.9, 42.6, 54.1, 42.4]},
+  {"grade": "Grade 4", "values": [48.8, 47.0, 54.1, 47.6]},
+  {"grade": "Grade 5", "values": [45.1, 43.7, 56.6, 43.2]}
+ ]
+}
