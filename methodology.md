@@ -52,6 +52,10 @@ All points and the trend line are rendered in Vital City Charcoal (`#707175`) pe
 
 Percent of students scoring proficient on the state English Language Arts tests in grades 3, 4 and 5, 2023–2026, as supplied to Vital City by the New York State Education Department. 2026 figures are preliminary. The numbers are shown as received, in `data/state-reading-scores.json`; nothing is calculated. The y axis starts at zero.
 
+## Diagram — Where the anchor questions sat, 2023 and 2025
+
+A redrawing of a diagram by Emily Oster. It shows where the anchor questions (the same questions used in both years) sat in the 2023 and 2025 state reading exams. The batteries illustrate the idea that students tire over a test day; they are not measurements.
+
 ## Limitations
 - The bargaining figures are transcribed from a printed reproduction; consult Saltzman (1981) directly for primary values.
 - Grade-4 NAEP reading is one outcome of many; per-pupil current spending is one input of many. The near-zero correlation says only that, *bivariately*, state-mean spending and state-mean reading scores have essentially no linear relationship in the cross-section. It is not a causal claim about whether spending matters for any individual student or district.
